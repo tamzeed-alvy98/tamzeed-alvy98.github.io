@@ -90,7 +90,6 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#research">Research</a></li>
-      <li><a href="#publications">Publications</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#teaching">Teaching</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -146,34 +145,6 @@
     </div>
   </section>
 
-  <section id="publications">
-    <h2>Publications</h2>
-    <p class="muted small" style="margin-bottom:8px">Full and up-to-date list on <a href="https://scholar.google.com/citations?user=bjeRzBwAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
-    <!-- Each entry fills its title/authors/journal automatically from Crossref using the DOI.
-         The text inside each <li> is the fallback if Crossref can't be reached. -->
-    <ol class="pubs">
-      <li data-doi="10.1016/j.nxener.2025.100478">
-        <div class="pub-title">Sodium ion batteries: A sustainable alternative to lithium-ion batteries with an overview of market trends, recycling, and battery chemistry</div>
-        <div class="pub-meta">M.M. Mashfy, <b>T.A. Alvy</b>, N. Hossain, M.A. Haque, F.T. Mohsin, T. Sharmin, M. Nasim · <em>Next Energy</em>, 10 (2026) 100478</div>
-      </li>
-      <li data-doi="10.1016/j.mtener.2025.101868">
-        <div class="pub-title">Exploring the limitations and unlocking the potential of sodium-ion battery cathodes</div>
-        <div class="pub-meta">F.T. Mohsin, N. Hossain, <b>T.A. Alvy</b>, T. Sharmin, M.A. Haque, M.M. Mashfy, M. Mousa, M. Nasim · <em>Materials Today Energy</em> (2025)</div>
-      </li>
-      <li data-doi="10.1016/j.mtchem.2024.102407">
-        <div class="pub-title">Advancements in cutting-edge materials for sodium-ion battery anodes: a comprehensive review</div>
-        <div class="pub-meta">T. Sharmin, N. Hossain, F.T. Mohsin, M.A. Haque, M.M. Mashfy, <b>T.A. Alvy</b>, M. Nasim · <em>Materials Today Chemistry</em> (2024)</div>
-      </li>
-      <li data-doi="10.1016/j.rineng.2024.101927">
-        <div class="pub-title">Article in Results in Engineering (2024)</div>
-        <div class="pub-meta"><em>Results in Engineering</em> (2024)</div>
-      </li>
-      <li data-doi="10.1063/5.0261986">
-        <div class="pub-title">Article in AIP Publishing (2025)</div>
-        <div class="pub-meta">AIP Publishing (2025)</div>
-      </li>
-    </ol>
-  </section>
 
   <section id="education">
     <h2>Education</h2>
@@ -238,32 +209,6 @@
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // Fill publication details from Crossref using each DOI. Keeps fallback text if the lookup fails.
-  document.querySelectorAll('ol.pubs li[data-doi]').forEach(async li => {
-    const doi = li.dataset.doi;
-    const link = 'https://doi.org/' + doi;
-    try {
-      const r = await fetch('https://api.crossref.org/works/' + encodeURIComponent(doi));
-      if (!r.ok) throw 0;
-      const m = (await r.json()).message;
-      const title = (m.title && m.title[0]) || '';
-      const journal = (m['container-title'] && m['container-title'][0]) || '';
-      const parts = (m.issued && m.issued['date-parts'] && m.issued['date-parts'][0]) || [];
-      const year = parts[0] || '';
-      const vol = m.volume ? ', ' + m.volume : '';
-      const authors = (m.author || []).map(a => {
-        const initials = (a.given || '').split(/[\s-]+/).filter(Boolean).map(n => n[0] + '.').join('');
-        const name = (initials ? initials + ' ' : '') + (a.family || '');
-        return /alvy/i.test(a.family || '') ? '<b>' + name + '</b>' : name;
-      }).join(', ');
-      if (title) li.querySelector('.pub-title').innerHTML = '<a href="' + link + '" target="_blank" rel="noopener">' + title + '</a>';
-      li.querySelector('.pub-meta').innerHTML = (authors ? authors + ' · ' : '') + '<em>' + journal + '</em>' + vol + (year ? ' (' + year + ')' : '');
-    } catch (e) {
-      const t = li.querySelector('.pub-title');
-      t.innerHTML = '<a href="' + link + '" target="_blank" rel="noopener">' + t.textContent + '</a>';
-    }
-  });
 </script>
 </body>
 </html>
-
