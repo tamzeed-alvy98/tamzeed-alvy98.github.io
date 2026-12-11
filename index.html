@@ -1,4 +1,269 @@
 <!DOCTYPE html>
-<html><head><title>Tamzeed Alvy</title></head>
-<body><h1>Tamzeed Alvy</h1><p>PhD student, Mechanical Engineering, University of Windsor</p></body>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamzeed Ahmed Alvy | Heat Transfer & Thermal Systems</title>
+<meta name="description" content="Tamzeed Ahmed Alvy, PhD student in Mechanical Engineering at the University of Windsor. Heat transfer, thermal management, CFD and machine learning for thermal systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfaf8; --card:#ffffff; --ink:#1c1f24; --muted:#5d6470; --line:#e6e3de;
+    --accent:#b4441f; --accent-soft:#f6e7e1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  nav{position:sticky;top:0;background:rgba(251,250,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+  nav .brand{font-weight:600;color:var(--ink)}
+  nav ul{list-style:none;display:flex;gap:22px;font-size:14px}
+  nav ul a{color:var(--muted)}
+  nav ul a:hover{color:var(--ink);text-decoration:none}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+  header.hero{padding:64px 0 40px;display:grid;grid-template-columns:170px 1fr;gap:36px;align-items:center}
+  .avatar{width:170px;height:170px;border-radius:50%;overflow:hidden;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-family:"Source Serif 4",serif;font-size:52px;color:var(--accent);border:1px solid var(--line)}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  h1{font-family:"Source Serif 4",serif;font-weight:600;font-size:40px;line-height:1.15;letter-spacing:-.5px}
+  .role{color:var(--muted);margin-top:6px}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .links a{font-size:14px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+  .links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .links a.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .links a.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-family:"Source Serif 4",serif;font-weight:600;font-size:26px;margin-bottom:20px}
+  h3{font-size:17px;font-weight:600;margin-bottom:4px}
+  p + p{margin-top:12px}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tags span{font-size:13px;background:var(--accent-soft);color:var(--accent);padding:4px 11px;border-radius:999px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+  .card + .card{margin-top:16px}
+  .kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .stat{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+  .stat b{display:block;font-size:20px}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  ol.pubs{list-style:none;counter-reset:p}
+  ol.pubs li{counter-increment:p;position:relative;padding:14px 0 14px 40px;border-bottom:1px solid var(--line)}
+  ol.pubs li:last-child{border-bottom:none}
+  ol.pubs li::before{content:"[" counter(p) "]";position:absolute;left:0;top:14px;color:var(--muted);font-size:14px}
+  .pub-title{font-weight:600}
+  .pub-meta{font-size:14px;color:var(--muted)}
+  .pub-meta b{color:var(--ink);font-weight:600}
+
+  .timeline .item{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:12px 0}
+  .timeline .when{color:var(--muted);font-size:14px;padding-top:2px}
+
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+
+  footer{padding:36px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+
+  @media (max-width:680px){
+    nav ul{display:none}
+    header.hero{grid-template-columns:1fr;text-align:left;padding-top:40px}
+    .avatar{width:120px;height:120px;font-size:38px}
+    h1{font-size:32px}
+    .stats{grid-template-columns:1fr}
+    .timeline .item{grid-template-columns:1fr;gap:2px}
+    .skills{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="brand">T. A. Alvy</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="avatar">
+      <!-- Upload photo.jpg to the repo root. If it's missing, initials show instead. -->
+      <img src="photo.jpg" alt="Tamzeed Ahmed Alvy" onerror="this.remove()">
+      <span>TA</span>
+    </div>
+    <div>
+      <h1>Tamzeed Ahmed Alvy</h1>
+      <p class="role">PhD Student, Mechanical Engineering<br>University of Windsor, Canada</p>
+      <div class="links">
+        <a class="primary" href="mailto:alvy@uwindsor.ca">Email</a>
+        <a href="https://scholar.google.com/citations?user=bjeRzBwAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://www.researchgate.net/profile/Tamzeed-Ahmed-Alvy" target="_blank" rel="noopener">ResearchGate</a>
+        <a href="https://www.linkedin.com/in/ahmedtamzeed/" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- Upload cv.pdf to the repo root, then this link works -->
+        <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I'm a PhD student in Mechanical Engineering at the University of Windsor, working on heat transfer and thermal management. Most of my work sits at the intersection of high-fidelity simulation (CFD, conjugate heat transfer) and data-driven methods: using numerical models to understand the physics, then machine learning surrogates to explore the design space faster than brute-force simulation allows.</p>
+    <p>Before Windsor, I completed my B.Sc. (2022) and M.Sc. (2025) in Mechanical Engineering at the Islamic University of Technology (IUT), Bangladesh.</p>
+    <div class="tags">
+      <span>Heat Transfer</span><span>Thermal Management</span><span>CFD</span>
+      <span>Thermal Energy Storage</span><span>Phase Change Materials</span>
+      <span>Machine Learning</span>
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>Research</h2>
+
+    <div class="card">
+      <div class="kicker">PhD · Ongoing</div>
+      <h3>Heat transfer modeling, simulation and experimentation</h3>
+    </div>
+
+    <div class="card">
+      <div class="kicker">M.Sc. Thesis · IUT</div>
+      <h3>Optimization Study of Phase Change Material–Based Thermal Energy Storage System Using Artificial Neural Network</h3>
+      <p class="muted">CFD and machine learning optimization of a shell-and-tube PCM heat exchanger. HTF mass flow rate was the dominant design parameter, and a simpler double-tube design outperformed a more complex four-tube one.</p>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <p class="muted small" style="margin-bottom:8px">Full and up-to-date list on <a href="https://scholar.google.com/citations?user=bjeRzBwAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+    <!-- Each entry fills its title/authors/journal automatically from Crossref using the DOI.
+         The text inside each <li> is the fallback if Crossref can't be reached. -->
+    <ol class="pubs">
+      <li data-doi="10.1016/j.nxener.2025.100478">
+        <div class="pub-title">Sodium ion batteries: A sustainable alternative to lithium-ion batteries with an overview of market trends, recycling, and battery chemistry</div>
+        <div class="pub-meta">M.M. Mashfy, <b>T.A. Alvy</b>, N. Hossain, M.A. Haque, F.T. Mohsin, T. Sharmin, M. Nasim · <em>Next Energy</em>, 10 (2026) 100478</div>
+      </li>
+      <li data-doi="10.1016/j.mtener.2025.101868">
+        <div class="pub-title">Exploring the limitations and unlocking the potential of sodium-ion battery cathodes</div>
+        <div class="pub-meta">F.T. Mohsin, N. Hossain, <b>T.A. Alvy</b>, T. Sharmin, M.A. Haque, M.M. Mashfy, M. Mousa, M. Nasim · <em>Materials Today Energy</em> (2025)</div>
+      </li>
+      <li data-doi="10.1016/j.mtchem.2024.102407">
+        <div class="pub-title">Advancements in cutting-edge materials for sodium-ion battery anodes: a comprehensive review</div>
+        <div class="pub-meta">T. Sharmin, N. Hossain, F.T. Mohsin, M.A. Haque, M.M. Mashfy, <b>T.A. Alvy</b>, M. Nasim · <em>Materials Today Chemistry</em> (2024)</div>
+      </li>
+      <li data-doi="10.1016/j.rineng.2024.101927">
+        <div class="pub-title">Article in Results in Engineering (2024)</div>
+        <div class="pub-meta"><em>Results in Engineering</em> (2024)</div>
+      </li>
+      <li data-doi="10.1063/5.0261986">
+        <div class="pub-title">Article in AIP Publishing (2025)</div>
+        <div class="pub-meta">AIP Publishing (2025)</div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="item">
+        <div class="when">Present</div>
+        <div><h3>PhD, Mechanical Engineering</h3><div class="muted">University of Windsor, Canada</div></div>
+      </div>
+      <div class="item">
+        <div class="when">2025</div>
+        <div><h3>M.Sc., Mechanical Engineering</h3><div class="muted">Islamic University of Technology (IUT), Bangladesh</div></div>
+      </div>
+      <div class="item">
+        <div class="when">2022</div>
+        <div><h3>B.Sc., Mechanical Engineering</h3><div class="muted">Islamic University of Technology (IUT), Bangladesh</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching Experience</h2>
+    <p class="muted small" style="margin-bottom:8px">Graduate Assistant, University of Windsor. Graded exams, invigilated exams, conducted lab sessions and helped students in the lab.</p>
+    <div class="timeline">
+      <div class="item">
+        <div class="when">Fall 2026</div>
+        <div><h3>GENG 1102 Engineering Graphics</h3><div class="muted">Software: AutoCAD</div></div>
+      </div>
+      <div class="item">
+        <div class="when">Summer 2026</div>
+        <div><h3>MECH 3228 Heat Transfer</h3><div class="muted">Software: COMSOL</div></div>
+      </div>
+      <div class="item">
+        <div class="when">Winter 2026</div>
+        <div><h3>GENG 1102 Engineering Graphics</h3><div class="muted">Software: AutoCAD</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Tools & Skills</h2>
+    <div class="tags" style="margin-top:0">
+      <span>COMSOL</span><span>ANSYS</span><span>MATLAB</span><span>OpenFOAM</span><span>Python</span><span>AutoCAD</span>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Open to research collaborations and conversations about heat transfer, thermal management and simulation. The best way to reach me is email.</p>
+    <div class="links">
+      <a class="primary" href="mailto:alvy@uwindsor.ca">alvy@uwindsor.ca</a>
+      <a href="https://www.linkedin.com/in/ahmedtamzeed/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="muted small" style="margin-top:16px">Department of Mechanical, Automotive and Materials Engineering, University of Windsor, Windsor, ON, Canada</p>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Tamzeed Ahmed Alvy</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Fill publication details from Crossref using each DOI. Keeps fallback text if the lookup fails.
+  document.querySelectorAll('ol.pubs li[data-doi]').forEach(async li => {
+    const doi = li.dataset.doi;
+    const link = 'https://doi.org/' + doi;
+    try {
+      const r = await fetch('https://api.crossref.org/works/' + encodeURIComponent(doi));
+      if (!r.ok) throw 0;
+      const m = (await r.json()).message;
+      const title = (m.title && m.title[0]) || '';
+      const journal = (m['container-title'] && m['container-title'][0]) || '';
+      const parts = (m.issued && m.issued['date-parts'] && m.issued['date-parts'][0]) || [];
+      const year = parts[0] || '';
+      const vol = m.volume ? ', ' + m.volume : '';
+      const authors = (m.author || []).map(a => {
+        const initials = (a.given || '').split(/[\s-]+/).filter(Boolean).map(n => n[0] + '.').join('');
+        const name = (initials ? initials + ' ' : '') + (a.family || '');
+        return /alvy/i.test(a.family || '') ? '<b>' + name + '</b>' : name;
+      }).join(', ');
+      if (title) li.querySelector('.pub-title').innerHTML = '<a href="' + link + '" target="_blank" rel="noopener">' + title + '</a>';
+      li.querySelector('.pub-meta').innerHTML = (authors ? authors + ' · ' : '') + '<em>' + journal + '</em>' + vol + (year ? ' (' + year + ')' : '');
+    } catch (e) {
+      const t = li.querySelector('.pub-title');
+      t.innerHTML = '<a href="' + link + '" target="_blank" rel="noopener">' + t.textContent + '</a>';
+    }
+  });
+</script>
+</body>
 </html>
+
